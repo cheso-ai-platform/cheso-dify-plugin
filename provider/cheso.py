@@ -8,6 +8,7 @@ OAuth `state` parameter (authorize -> token exchange) and through the
 stored credentials (token refresh).
 """
 
+import base64
 import hashlib
 import time
 from typing import Any, Mapping
@@ -39,7 +40,9 @@ def _pkce_pair(client_id: str, redirect_uri: str) -> tuple[str, str]:
     the client id and redirect URI instead of being stored.
     """
     verifier = hashlib.sha256(f"{client_id}:{redirect_uri}".encode()).hexdigest()
-    challenge = hashlib.sha256(verifier.encode()).hexdigest()
+    # RFC 7636 S256: challenge = base64url-no-pad(sha256(verifier))
+    digest = hashlib.sha256(verifier.encode()).digest()
+    challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
     return verifier, challenge
 
 
