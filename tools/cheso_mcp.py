@@ -94,9 +94,14 @@ class ChesoMCPClient:
 
     @staticmethod
     def _iter_sse_events(text: str):
-        """Yield raw data-line groups of each SSE event (blank-line separated)."""
+        """Yield raw data-line groups of each SSE event (blank-line separated).
+
+        Splits only on "\n": str.splitlines() also breaks on U+0085/U+2028
+        etc., which would corrupt JSON payloads containing those characters.
+        """
         data_lines: List[str] = []
-        for line in text.splitlines():
+        for line in text.split("\n"):
+            line = line.rstrip("\r")
             if line.startswith("data:"):
                 data_lines.append(line[len("data:"):].lstrip())
             elif not line.strip():
@@ -109,8 +114,11 @@ class ChesoMCPClient:
     @staticmethod
     def _parse_body(resp: requests.Response) -> Dict[str, Any]:
         ctype = resp.headers.get("Content-Type", "")
+        # Decode UTF-8 explicitly: Content-Type has no charset, so requests
+        # would default to ISO-8859-1 and mangle non-ASCII payloads.
+        body = resp.content.decode("utf-8", errors="replace")
         if "text/event-stream" in ctype:
-            for data_lines in ChesoMCPClient._iter_sse_events(resp.text):
+            for data_lines in ChesoMCPClient._iter_sse_events(body):
                 # Per SSE spec the data lines join with "\n"; some servers
                 # chunk raw bytes instead, so fall back to a plain concat.
                 for joined in ("\n".join(data_lines), "".join(data_lines)):
@@ -125,7 +133,7 @@ class ChesoMCPClient:
                     break  # valid JSON but not a response (e.g. notification)
             raise ChesoMCPError("No JSON-RPC response in SSE stream from cheso MCP.")
         try:
-            return resp.json()
+            return json.loads(body)
         except json.JSONDecodeError as exc:
             raise ChesoMCPError(
                 f"Invalid JSON response from cheso MCP: {exc}"
