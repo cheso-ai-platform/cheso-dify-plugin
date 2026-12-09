@@ -8,20 +8,6 @@ identity:
     en_US: Turn your ideas, files, and research into presentations, images, posters, and videos with Cheso.
     zh_Hans: 用 Cheso 创意平台，把灵感、文件和研究资料变成 PPT、图片、海报和视频。
   icon: icon.png
-credentials_for_provider:
-  api_key:
-    type: secret-input
-    required: false
-    label:
-      en_US: Cheso API Key
-      zh_Hans: Cheso API Key
-    placeholder:
-      en_US: Enter your cheso API key (alternative to OAuth)
-      zh_Hans: 请输入你的 cheso API Key（OAuth 之外的备选方式）
-    help:
-      en_US: Get your API key from your cheso.ai account
-      zh_Hans: 在 cheso.ai 账号中获取 API Key
-    url: https://cheso.ai
 oauth_schema:
   client_schema: []
   credentials_schema:

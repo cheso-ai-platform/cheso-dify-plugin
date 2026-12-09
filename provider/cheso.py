@@ -84,10 +84,10 @@ class ChesoProvider(ToolProvider):
     # ---------------------------------------------------------- validation
 
     def _validate_credentials(self, credentials: dict[str, Any]) -> None:
-        token = credentials.get("access_token") or credentials.get("api_key")
+        token = credentials.get("access_token")
         if not token:
             raise ToolProviderCredentialValidationError(
-                "Missing credentials: authorize with OAuth or enter an API key."
+                "Missing credentials: authorize with OAuth first."
             )
         try:
             client = ChesoMCPClient(api_key=token, timeout=30)
