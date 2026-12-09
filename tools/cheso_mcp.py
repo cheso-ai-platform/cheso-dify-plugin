@@ -170,8 +170,27 @@ def render_result_messages(tool, result: Dict[str, Any]):
             yield tool.create_text_message(f"{label}: {uri} {desc}".strip())
 
     structured = result.get("structuredContent")
-    if structured:
+    if not isinstance(structured, dict):
+        # Fallback: the first text content that parses as a JSON object.
+        for item in contents:
+            if item.get("type") != "text":
+                continue
+            try:
+                parsed = json.loads(item.get("text", ""))
+            except (json.JSONDecodeError, TypeError):
+                continue
+            if isinstance(parsed, dict):
+                structured = parsed
+                break
+    if isinstance(structured, dict):
         yield tool.create_json_message(structured)
+        # Expose each top-level field as a named workflow variable so Dify
+        # loop conditions / variable pickers can use them directly. Skip the
+        # reserved output names (text/files/json) to avoid clobbering them.
+        for key, value in structured.items():
+            if key in ("text", "files", "json") or value is None:
+                continue
+            yield tool.create_variable_message(key, value)
 
 
 def coerce_parameters(params: Dict[str, Any]) -> Dict[str, Any]:

@@ -2,14 +2,33 @@ identity:
   name: get_account
   author: cheso
   label:
-    en_US: "Get Cheso account and credits"
-    zh_Hans: "Get Cheso account and credits"
+    en_US: Get Cheso account and credits
+    zh_Hans: Get Cheso account and credits
 description:
   human:
-    en_US: "Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about their Cheso account or remaining credits."
-    zh_Hans: "Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about their Cheso account or remaining credits."
-  llm: "Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about their Cheso account or remaining credits."
+    en_US: Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about
+      their Cheso account or remaining credits.
+    zh_Hans: Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about
+      their Cheso account or remaining credits.
+  llm: Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about their
+    Cheso account or remaining credits.
 parameters: []
 extra:
   python:
     source: tools/get_account.py
+output_schema:
+  type: object
+  properties:
+    user_id:
+      type: string
+    username:
+      type: string
+    credits:
+      type: integer
+      description: Available Cheso credits across active grants.
+    topup_url:
+      type: string
+    account_url:
+      type: string
+    hint:
+      type: string

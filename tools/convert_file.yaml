@@ -2,47 +2,173 @@ identity:
   name: convert_file
   author: cheso
   label:
-    en_US: "Convert a file"
-    zh_Hans: "Convert a file"
+    en_US: Convert a file
+    zh_Hans: Convert a file
 description:
   human:
-    en_US: "Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd, vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow its hint to deliver the file."
-    zh_Hans: "Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd, vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow its hint to deliver the file."
-  llm: "Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd, vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow its hint to deliver the file."
+    en_US: Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd,
+      vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate
+      file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use
+      one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow
+      its hint to deliver the file.
+    zh_Hans: Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd,
+      vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate
+      file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use
+      one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow
+      its hint to deliver the file.
+  llm: Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd, vboard
+    to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate file
+    format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use one daily
+    export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow its hint
+    to deliver the file.
 parameters:
-  - name: file_id
-    type: string
-    required: true
-    label:
-      en_US: file_id
-      zh_Hans: file_id
-    human_description:
-      en_US: "The file to convert (file_id from get_task, list_files or upload_file)."
-      zh_Hans: "The file to convert (file_id from get_task, list_files or upload_file)."
-    llm_description: "The file to convert (file_id from get_task, list_files or upload_file)."
-    form: llm
-  - name: target_type
-    type: string
-    required: true
-    label:
-      en_US: target_type
-      zh_Hans: target_type
-    human_description:
-      en_US: "Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd."
-      zh_Hans: "Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd."
-    llm_description: "Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd."
-    form: llm
-  - name: version
-    type: number
-    required: false
-    label:
-      en_US: version
-      zh_Hans: version
-    human_description:
-      en_US: "File version (from get_task files); omit for latest."
-      zh_Hans: "File version (from get_task files); omit for latest."
-    llm_description: "File version (from get_task files); omit for latest."
-    form: llm
+- name: file_id
+  type: string
+  required: true
+  label:
+    en_US: file_id
+    zh_Hans: file_id
+  human_description:
+    en_US: The file to convert (file_id from get_task, list_files or upload_file).
+    zh_Hans: The file to convert (file_id from get_task, list_files or upload_file).
+  llm_description: The file to convert (file_id from get_task, list_files or upload_file).
+  form: llm
+- name: target_type
+  type: string
+  required: true
+  label:
+    en_US: target_type
+    zh_Hans: target_type
+  human_description:
+    en_US: Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd.
+    zh_Hans: Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd.
+  llm_description: Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd.
+  form: llm
+- name: version
+  type: number
+  required: false
+  label:
+    en_US: version
+    zh_Hans: version
+  human_description:
+    en_US: File version (from get_task files); omit for latest.
+    zh_Hans: File version (from get_task files); omit for latest.
+  llm_description: File version (from get_task files); omit for latest.
+  form: llm
 extra:
   python:
     source: tools/convert_file.py
+output_schema:
+  type: object
+  properties:
+    task_id:
+      type: string
+      description: Executing task id (plan_..., cvt_... or tlj_...) to pass to get_task, reply_task or cancel_task.
+    continued_from:
+      type: string
+      description: The task id you asked about, when Cheso continued it as task_id.
+    message_id:
+      type: string
+      description: Accepted queued follow-up message id, when a follow-up message was queued.
+    kind:
+      type: string
+      description: task, conversion or translation.
+    status:
+      type: string
+      description: Cheso status, e.g. in_progress, interact, completed, failed, terminated.
+    done:
+      type: boolean
+      description: True when the task has finished (successfully or not); no more waiting is needed.
+    needs_input:
+      type: boolean
+      description: True when Cheso is waiting for an answer; see question and use reply_task.
+    title:
+      type: string
+    project_id:
+      type: string
+      description: Pass this to create_task to continue or revise the work in the same project.
+    project_url:
+      type: string
+      description: Link where the user can open, preview and edit the work on the Cheso website.
+    answer:
+      type: string
+      description: Cheso's final answer.
+    answer_truncated:
+      type: boolean
+      description: True when the answer was cut to 32 KiB; the full content is in the result files or project.
+    project_artifacts:
+      type: array
+      description: Current deliverables from the project, returned when a completed task has no reported result files. They
+        are not attributed to this task.
+      items:
+        type: object
+        properties:
+          path:
+            type: string
+          file_id:
+            type: string
+          version:
+            type: integer
+          type:
+            type: string
+            description: Cheso file type, e.g. document, presentation, image, video, web.
+          kind:
+            type: string
+            description: file, folder or canvas.
+          category:
+            type: string
+            description: attachment (uploaded input), result (deliverable) or workspace.
+          mime_type:
+            type: string
+          size:
+            type: integer
+          created_at:
+            type: string
+          updated_at:
+            type: string
+    question:
+      type: object
+      description: What Cheso is asking, when needs_input is true.
+      properties:
+        tool_call_id:
+          type: string
+        questions:
+          type: array
+          items:
+            type: object
+            properties:
+              question:
+                type: string
+                description: Use this exact text as the key in reply_task answers.
+              header:
+                type: string
+              options:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    label:
+                      type: string
+                    description:
+                      type: string
+              multi_select:
+                type: boolean
+        required:
+          type: boolean
+          description: True when the user must answer and cannot skip this question.
+        expires_at:
+          type: number
+          description: Deadline as a Unix timestamp in seconds, possibly fractional. Use it to calculate time remaining.
+        timeout_seconds:
+          type: number
+          description: Total time allowed in seconds from when Cheso asked. Use expires_at for time remaining.
+        raw:
+          type: object
+    failure_reason:
+      type: string
+    topup_url:
+      type: string
+      description: Where the user can buy credits, when the task failed for lack of credits.
+    hint:
+      type: string
+      description: What to do next.

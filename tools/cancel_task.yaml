@@ -2,25 +2,41 @@ identity:
   name: cancel_task
   author: cheso
   label:
-    en_US: "Cancel a Cheso task"
-    zh_Hans: "Cancel a Cheso task"
+    en_US: Cancel a Cheso task
+    zh_Hans: Cancel a Cheso task
 description:
   human:
-    en_US: "Stop a running Cheso task (plan_... id) and confirm its stopped state and deliverables. Work done so far stays in the project. Conversions and translations cannot be cancelled."
-    zh_Hans: "Stop a running Cheso task (plan_... id) and confirm its stopped state and deliverables. Work done so far stays in the project. Conversions and translations cannot be cancelled."
-  llm: "Stop a running Cheso task (plan_... id) and confirm its stopped state and deliverables. Work done so far stays in the project. Conversions and translations cannot be cancelled."
+    en_US: Stop a running Cheso task (plan_... id) and confirm its stopped state and deliverables. Work done so far stays
+      in the project. Conversions and translations cannot be cancelled.
+    zh_Hans: Stop a running Cheso task (plan_... id) and confirm its stopped state and deliverables. Work done so far stays
+      in the project. Conversions and translations cannot be cancelled.
+  llm: Stop a running Cheso task (plan_... id) and confirm its stopped state and deliverables. Work done so far stays in the
+    project. Conversions and translations cannot be cancelled.
 parameters:
-  - name: task_id
-    type: string
-    required: true
-    label:
-      en_US: task_id
-      zh_Hans: task_id
-    human_description:
-      en_US: "The task to stop (plan_... id from create_task)."
-      zh_Hans: "The task to stop (plan_... id from create_task)."
-    llm_description: "The task to stop (plan_... id from create_task)."
-    form: llm
+- name: task_id
+  type: string
+  required: true
+  label:
+    en_US: task_id
+    zh_Hans: task_id
+  human_description:
+    en_US: The task to stop (plan_... id from create_task).
+    zh_Hans: The task to stop (plan_... id from create_task).
+  llm_description: The task to stop (plan_... id from create_task).
+  form: llm
 extra:
   python:
     source: tools/cancel_task.py
+output_schema:
+  type: object
+  properties:
+    task_id:
+      type: string
+    status:
+      type: string
+    project_id:
+      type: string
+    project_url:
+      type: string
+    hint:
+      type: string
