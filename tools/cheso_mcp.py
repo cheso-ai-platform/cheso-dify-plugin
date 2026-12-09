@@ -22,6 +22,16 @@ import requests
 DEFAULT_BASE_URL = "https://mcp.cheso.ai/mcp"
 PROTOCOL_VERSION = "2025-03-26"
 
+# Parameters whose MCP schema type is array/object. Dify has no array/object
+# parameter types, so these arrive as strings containing JSON. Values that
+# are empty or fail to parse (e.g. a stray "/" left by the variable picker)
+# are dropped instead of being sent verbatim, because the server validates
+# types strictly and would reject the whole call.
+TOOL_JSON_PARAMS: Dict[str, frozenset] = {
+    "create_task": frozenset({"file_ids"}),
+    "reply_task": frozenset({"answers", "args"}),
+}
+
 
 class ChesoMCPError(RuntimeError):
     """Raised for transport- or protocol-level failures."""
@@ -193,11 +203,14 @@ def render_result_messages(tool, result: Dict[str, Any]):
             yield tool.create_variable_message(key, value)
 
 
-def coerce_parameters(params: Dict[str, Any]) -> Dict[str, Any]:
+def coerce_parameters(params: Dict[str, Any], json_keys: frozenset = frozenset()) -> Dict[str, Any]:
     """Coerce Dify tool parameters into JSON-RPC arguments.
 
-    Dify has no array/object parameter types, so those arrive as strings
-    containing JSON; parse them back. Empty strings become "not provided".
+    Parameters declared as array/object in the MCP schema (json_keys) must
+    contain valid JSON; values that are empty or fail to parse are dropped
+    so a stray character in the form cannot fail the entire call. Other
+    parameters keep the lenient JSON-sniffing behaviour, and empty strings
+    become "not provided".
     """
     out: Dict[str, Any] = {}
     for key, value in params.items():
@@ -205,6 +218,12 @@ def coerce_parameters(params: Dict[str, Any]) -> Dict[str, Any]:
             continue
         if isinstance(value, str):
             stripped = value.strip()
+            if key in json_keys:
+                try:
+                    out[key] = json.loads(stripped)
+                except json.JSONDecodeError:
+                    continue  # not valid JSON: treat as "not provided"
+                continue
             if stripped.startswith(("{", "[")):
                 try:
                     out[key] = json.loads(stripped)
@@ -220,16 +239,18 @@ def coerce_parameters(params: Dict[str, Any]) -> Dict[str, Any]:
 def invoke_cheso_tool(tool, name: str, arguments: Dict[str, Any]):
     """Shared implementation for every cheso Dify tool.
 
-    Resolves credentials (OAuth access token or API key), calls the MCP
-    tool and renders the result as Dify messages.
+    Resolves credentials (OAuth access token), coerces raw Dify parameters
+    into JSON-RPC arguments, calls the MCP tool and renders the result as
+    Dify messages.
     """
     credentials = tool.runtime.credentials or {}
     token = credentials.get("access_token") or credentials.get("api_key")
     if not token:
         raise ChesoMCPError(
             "Cheso is not authorized yet. Open the plugin settings and "
-            "complete OAuth authorization or enter an API key."
+            "complete OAuth authorization."
         )
+    arguments = coerce_parameters(arguments, TOOL_JSON_PARAMS.get(name, frozenset()))
     client = ChesoMCPClient(api_key=token)
     result = client.call_tool(name, arguments)
     yield from render_result_messages(tool, result)
