@@ -93,16 +93,43 @@ class ChesoMCPClient:
         return message.get("result", {})
 
     @staticmethod
+    def _iter_sse_events(text: str):
+        """Yield raw data-line groups of each SSE event (blank-line separated)."""
+        data_lines: List[str] = []
+        for line in text.splitlines():
+            if line.startswith("data:"):
+                data_lines.append(line[len("data:"):].lstrip())
+            elif not line.strip():
+                if data_lines:
+                    yield data_lines
+                    data_lines = []
+        if data_lines:
+            yield data_lines
+
+    @staticmethod
     def _parse_body(resp: requests.Response) -> Dict[str, Any]:
         ctype = resp.headers.get("Content-Type", "")
         if "text/event-stream" in ctype:
-            for line in resp.text.splitlines():
-                if line.startswith("data:"):
-                    data = line[len("data:"):].strip()
-                    if data:
-                        return json.loads(data)
-            raise ChesoMCPError("Empty SSE response from cheso MCP.")
-        return resp.json()
+            for data_lines in ChesoMCPClient._iter_sse_events(resp.text):
+                # Per SSE spec the data lines join with "\n"; some servers
+                # chunk raw bytes instead, so fall back to a plain concat.
+                for joined in ("\n".join(data_lines), "".join(data_lines)):
+                    try:
+                        message = json.loads(joined)
+                    except json.JSONDecodeError:
+                        continue
+                    if isinstance(message, dict) and (
+                        "result" in message or "error" in message
+                    ):
+                        return message
+                    break  # valid JSON but not a response (e.g. notification)
+            raise ChesoMCPError("No JSON-RPC response in SSE stream from cheso MCP.")
+        try:
+            return resp.json()
+        except json.JSONDecodeError as exc:
+            raise ChesoMCPError(
+                f"Invalid JSON response from cheso MCP: {exc}"
+            ) from exc
 
     def _initialize(self) -> None:
         self._rpc(
