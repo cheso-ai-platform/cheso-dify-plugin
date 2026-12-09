@@ -8,7 +8,7 @@ label:
 description:
   en_US: Turn your ideas, files, and research into presentations, images, posters, and videos with Cheso.
   zh_Hans: 用 Cheso 创意平台，把灵感、文件和研究资料变成 PPT、图片、海报和视频。
-icon: icon.svg
+icon: icon.png
 resource:
   memory: 268435456
   permission:
