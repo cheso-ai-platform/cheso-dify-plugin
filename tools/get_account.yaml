@@ -1,0 +1,15 @@
+identity:
+  name: get_account
+  author: cheso
+  label:
+    en_US: "Get Cheso account and credits"
+    zh_Hans: "Get Cheso account and credits"
+description:
+  human:
+    en_US: "Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about their Cheso account or remaining credits."
+    zh_Hans: "Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about their Cheso account or remaining credits."
+  llm: "Check the signed-in Cheso account (user_id, username) and available credit balance. Use when the user asks about their Cheso account or remaining credits."
+parameters: []
+extra:
+  python:
+    source: tools/get_account.py

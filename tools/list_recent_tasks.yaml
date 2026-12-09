@@ -1,0 +1,26 @@
+identity:
+  name: list_recent_tasks
+  author: cheso
+  label:
+    en_US: "List recent Cheso work"
+    zh_Hans: "List recent Cheso work"
+description:
+  human:
+    en_US: "List the user's most recently updated Cheso projects with each project's newest task status and project_url. Use when the user asks what they made recently or wants to continue work."
+    zh_Hans: "List the user's most recently updated Cheso projects with each project's newest task status and project_url. Use when the user asks what they made recently or wants to continue work."
+  llm: "List the user's most recently updated Cheso projects with each project's newest task status and project_url. Use when the user asks what they made recently or wants to continue work."
+parameters:
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: limit
+      zh_Hans: limit
+    human_description:
+      en_US: "How many recent projects to return, 1-20 (default 10)."
+      zh_Hans: "How many recent projects to return, 1-20 (default 10)."
+    llm_description: "How many recent projects to return, 1-20 (default 10)."
+    form: llm
+extra:
+  python:
+    source: tools/list_recent_tasks.py

@@ -1,0 +1,59 @@
+identity:
+  name: upload_file
+  author: cheso
+  label:
+    en_US: "Upload a file to Cheso"
+    zh_Hans: "Upload a file to Cheso"
+description:
+  human:
+    en_US: "Upload a file to Cheso so a task can use it: documents, PDFs, spreadsheets, slides, images, audio or video. Give exactly one of url (public http/https link, max 50 MB) or content_base64 (max 5 MB). Returns file_id for create_task.file_ids. With project_id it joins attachments folder."
+    zh_Hans: "Upload a file to Cheso so a task can use it: documents, PDFs, spreadsheets, slides, images, audio or video. Give exactly one of url (public http/https link, max 50 MB) or content_base64 (max 5 MB). Returns file_id for create_task.file_ids. With project_id it joins attachments folder."
+  llm: "Upload a file to Cheso so a task can use it: documents, PDFs, spreadsheets, slides, images, audio or video. Give exactly one of url (public http/https link, max 50 MB) or content_base64 (max 5 MB). Returns file_id for create_task.file_ids. With project_id it joins attachments folder."
+parameters:
+  - name: url
+    type: string
+    required: false
+    label:
+      en_US: url
+      zh_Hans: url
+    human_description:
+      en_US: "Public http(s) URL to download the file from (max 50 MB). Give either url or content_base64."
+      zh_Hans: "Public http(s) URL to download the file from (max 50 MB). Give either url or content_base64."
+    llm_description: "Public http(s) URL to download the file from (max 50 MB). Give either url or content_base64."
+    form: llm
+  - name: content_base64
+    type: string
+    required: false
+    label:
+      en_US: content_base64
+      zh_Hans: content_base64
+    human_description:
+      en_US: "The file content, base64 encoded (max 5 MB). Give either url or content_base64."
+      zh_Hans: "The file content, base64 encoded (max 5 MB). Give either url or content_base64."
+    llm_description: "The file content, base64 encoded (max 5 MB). Give either url or content_base64."
+    form: llm
+  - name: filename
+    type: string
+    required: true
+    label:
+      en_US: filename
+      zh_Hans: filename
+    human_description:
+      en_US: "File name with extension, e.g. q3-report.pdf. The extension tells Cheso the file type."
+      zh_Hans: "File name with extension, e.g. q3-report.pdf. The extension tells Cheso the file type."
+    llm_description: "File name with extension, e.g. q3-report.pdf. The extension tells Cheso the file type."
+    form: llm
+  - name: project_id
+    type: string
+    required: false
+    label:
+      en_US: project_id
+      zh_Hans: project_id
+    human_description:
+      en_US: "Put the file into this project's attachments folder. Omit to upload it on its own; it joins the task's project when used in create_task."
+      zh_Hans: "Put the file into this project's attachments folder. Omit to upload it on its own; it joins the task's project when used in create_task."
+    llm_description: "Put the file into this project's attachments folder. Omit to upload it on its own; it joins the task's project when used in create_task."
+    form: llm
+extra:
+  python:
+    source: tools/upload_file.py

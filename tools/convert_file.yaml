@@ -1,0 +1,48 @@
+identity:
+  name: convert_file
+  author: cheso
+  label:
+    en_US: "Convert a file"
+    zh_Hans: "Convert a file"
+description:
+  human:
+    en_US: "Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd, vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow its hint to deliver the file."
+    zh_Hans: "Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd, vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow its hint to deliver the file."
+  llm: "Convert a Cheso file to another format (e.g. md to pdf/docx, vppt to pptx/pdf, vmotion to mp4, vimg to png/psd, vboard to png, pptx to pdf). Only call when the user explicitly asks to convert, export, or receive a specific alternate file format. Never use this as an automatic step after generation or as a preview fallback. A new conversion may use one daily export. Retrying can create another job. Returns a job id (cvt_...). Poll get_task until completion and follow its hint to deliver the file."
+parameters:
+  - name: file_id
+    type: string
+    required: true
+    label:
+      en_US: file_id
+      zh_Hans: file_id
+    human_description:
+      en_US: "The file to convert (file_id from get_task, list_files or upload_file)."
+      zh_Hans: "The file to convert (file_id from get_task, list_files or upload_file)."
+    llm_description: "The file to convert (file_id from get_task, list_files or upload_file)."
+    form: llm
+  - name: target_type
+    type: string
+    required: true
+    label:
+      en_US: target_type
+      zh_Hans: target_type
+    human_description:
+      en_US: "Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd."
+      zh_Hans: "Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd."
+    llm_description: "Target format extension, e.g. pdf, docx, pptx, png, webp, html, mp4, psd."
+    form: llm
+  - name: version
+    type: number
+    required: false
+    label:
+      en_US: version
+      zh_Hans: version
+    human_description:
+      en_US: "File version (from get_task files); omit for latest."
+      zh_Hans: "File version (from get_task files); omit for latest."
+    llm_description: "File version (from get_task files); omit for latest."
+    form: llm
+extra:
+  python:
+    source: tools/convert_file.py

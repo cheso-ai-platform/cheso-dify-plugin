@@ -1,0 +1,26 @@
+identity:
+  name: list_files
+  author: cheso
+  label:
+    en_US: "List project files"
+    zh_Hans: "List project files"
+description:
+  human:
+    en_US: "List files in a Cheso project (deliverables first, then workspace/uploaded files) with file_id, path, version, type and category. Accepts project_id or full Cheso project URL. Use show_project_files only when the user explicitly asks to browse the project files or directory."
+    zh_Hans: "List files in a Cheso project (deliverables first, then workspace/uploaded files) with file_id, path, version, type and category. Accepts project_id or full Cheso project URL. Use show_project_files only when the user explicitly asks to browse the project files or directory."
+  llm: "List files in a Cheso project (deliverables first, then workspace/uploaded files) with file_id, path, version, type and category. Accepts project_id or full Cheso project URL. Use show_project_files only when the user explicitly asks to browse the project files or directory."
+parameters:
+  - name: project_id
+    type: string
+    required: true
+    label:
+      en_US: project_id
+      zh_Hans: project_id
+    human_description:
+      en_US: "The Cheso project_id or full Cheso project URL from create_task or get_task."
+      zh_Hans: "The Cheso project_id or full Cheso project URL from create_task or get_task."
+    llm_description: "The Cheso project_id or full Cheso project URL from create_task or get_task."
+    form: llm
+extra:
+  python:
+    source: tools/list_files.py

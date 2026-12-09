@@ -1,0 +1,59 @@
+identity:
+  name: reply_task
+  author: cheso
+  label:
+    en_US: "Answer Cheso's question"
+    zh_Hans: "Answer Cheso's question"
+description:
+  human:
+    en_US: "Answer the question Cheso asked during a task (needs_input=true). Pass answers mapping each exact question text to the answer (use the option label for multiple choice). Pass the question's tool_call_id in args.tool_call_id when provided. Use skip=true only when the user explicitly asks to skip the current optional batch. While the task is running, call get_task every 20 seconds, even if its status is unchanged. Back off only on polling errors and honor rate limits."
+    zh_Hans: "Answer the question Cheso asked during a task (needs_input=true). Pass answers mapping each exact question text to the answer (use the option label for multiple choice). Pass the question's tool_call_id in args.tool_call_id when provided. Use skip=true only when the user explicitly asks to skip the current optional batch. While the task is running, call get_task every 20 seconds, even if its status is unchanged. Back off only on polling errors and honor rate limits."
+  llm: "Answer the question Cheso asked during a task (needs_input=true). Pass answers mapping each exact question text to the answer (use the option label for multiple choice). Pass the question's tool_call_id in args.tool_call_id when provided. Use skip=true only when the user explicitly asks to skip the current optional batch. While the task is running, call get_task every 20 seconds, even if its status is unchanged. Back off only on polling errors and honor rate limits."
+parameters:
+  - name: task_id
+    type: string
+    required: true
+    label:
+      en_US: task_id
+      zh_Hans: task_id
+    human_description:
+      en_US: "The task that is waiting for an answer (needs_input=true)."
+      zh_Hans: "The task that is waiting for an answer (needs_input=true)."
+    llm_description: "The task that is waiting for an answer (needs_input=true)."
+    form: llm
+  - name: answers
+    type: string
+    required: false
+    label:
+      en_US: answers
+      zh_Hans: answers
+    human_description:
+      en_US: "Answers keyed by the exact question text from get_task. For options, answer with the option label; join several selected labels with ', '. (JSON object)"
+      zh_Hans: "Answers keyed by the exact question text from get_task. For options, answer with the option label; join several selected labels with ', '. (JSON object)"
+    llm_description: "Answers keyed by the exact question text from get_task. For options, answer with the option label; join several selected labels with ', '. (JSON object)"
+    form: llm
+  - name: args
+    type: string
+    required: false
+    label:
+      en_US: args
+      zh_Hans: args
+    human_description:
+      en_US: "Advanced: raw reply arguments sent to Cheso as is. Usually use answers instead. (JSON object)"
+      zh_Hans: "Advanced: raw reply arguments sent to Cheso as is. Usually use answers instead. (JSON object)"
+    llm_description: "Advanced: raw reply arguments sent to Cheso as is. Usually use answers instead. (JSON object)"
+    form: llm
+  - name: skip
+    type: boolean
+    required: false
+    label:
+      en_US: skip
+      zh_Hans: skip
+    human_description:
+      en_US: "Only when the user explicitly requests skipping this optional batch."
+      zh_Hans: "Only when the user explicitly requests skipping this optional batch."
+    llm_description: "Only when the user explicitly requests skipping this optional batch."
+    form: llm
+extra:
+  python:
+    source: tools/reply_task.py

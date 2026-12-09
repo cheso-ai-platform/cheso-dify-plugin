@@ -1,0 +1,97 @@
+identity:
+  name: translate_file
+  author: cheso
+  label:
+    en_US: "Translate a document"
+    zh_Hans: "Translate a document"
+description:
+  human:
+    en_US: "Translate a document (PDF, Word, PowerPoint, Markdown, HTML or Cheso slides) into another language, keeping its layout. Concurrent requests can start separate jobs. Returns job id (tlj_...): the live card polls get_task and displays the result."
+    zh_Hans: "Translate a document (PDF, Word, PowerPoint, Markdown, HTML or Cheso slides) into another language, keeping its layout. Concurrent requests can start separate jobs. Returns job id (tlj_...): the live card polls get_task and displays the result."
+  llm: "Translate a document (PDF, Word, PowerPoint, Markdown, HTML or Cheso slides) into another language, keeping its layout. Concurrent requests can start separate jobs. Returns job id (tlj_...): the live card polls get_task and displays the result."
+parameters:
+  - name: file_id
+    type: string
+    required: true
+    label:
+      en_US: file_id
+      zh_Hans: file_id
+    human_description:
+      en_US: "The document to translate (file_id from get_task, list_files or upload_file)."
+      zh_Hans: "The document to translate (file_id from get_task, list_files or upload_file)."
+    llm_description: "The document to translate (file_id from get_task, list_files or upload_file)."
+    form: llm
+  - name: target_language
+    type: select
+    options:
+      - value: zh
+        label:
+          en_US: zh
+          zh_Hans: zh
+      - value: zh-Hant
+        label:
+          en_US: zh-Hant
+          zh_Hans: zh-Hant
+      - value: en
+        label:
+          en_US: en
+          zh_Hans: en
+      - value: ko
+        label:
+          en_US: ko
+          zh_Hans: ko
+      - value: ja
+        label:
+          en_US: ja
+          zh_Hans: ja
+      - value: es
+        label:
+          en_US: es
+          zh_Hans: es
+      - value: fr
+        label:
+          en_US: fr
+          zh_Hans: fr
+      - value: ar
+        label:
+          en_US: ar
+          zh_Hans: ar
+      - value: ru
+        label:
+          en_US: ru
+          zh_Hans: ru
+      - value: pt
+        label:
+          en_US: pt
+          zh_Hans: pt
+      - value: de
+        label:
+          en_US: de
+          zh_Hans: de
+      - value: th
+        label:
+          en_US: th
+          zh_Hans: th
+    required: true
+    label:
+      en_US: target_language
+      zh_Hans: target_language
+    human_description:
+      en_US: "Language to translate into."
+      zh_Hans: "Language to translate into."
+    llm_description: "Language to translate into."
+    form: llm
+  - name: source_language
+    type: string
+    required: false
+    label:
+      en_US: source_language
+      zh_Hans: source_language
+    human_description:
+      en_US: "Language of the document, if known. Omit to detect automatically."
+      zh_Hans: "Language of the document, if known. Omit to detect automatically."
+    llm_description: "Language of the document, if known. Omit to detect automatically."
+    form: llm
+extra:
+  python:
+    source: tools/translate_file.py

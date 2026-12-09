@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: cheso
+name: cheso
+label:
+  en_US: Cheso
+  zh_Hans: Cheso
+description:
+  en_US: Turn your ideas, files, and research into presentations, images, posters, and videos with Cheso.
+  zh_Hans: 用 Cheso 创意平台，把灵感、文件和研究资料变成 PPT、图片、海报和视频。
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/cheso.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main.py
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-09T17:00:00+08:00
+privacy: PRIVACY.md
+verified: false
+repo: ""
+tags:
+  - productivity
+  - image

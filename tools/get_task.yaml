@@ -1,0 +1,26 @@
+identity:
+  name: get_task
+  author: cheso
+  label:
+    en_US: "Get a Cheso task"
+    zh_Hans: "Get a Cheso task"
+description:
+  human:
+    en_US: "Get the current state of a Cheso task without waiting: status, final answer (marked when truncated), original result files (with temporary download URLs when available), questions when needs_input=true, failure reason and project URL. For a running creation task, follow its hint for the next poll. Present new questions immediately in the host's native question UI when available. Also accepts conversion (cvt_...) and translation (tlj_...) ids."
+    zh_Hans: "Get the current state of a Cheso task without waiting: status, final answer (marked when truncated), original result files (with temporary download URLs when available), questions when needs_input=true, failure reason and project URL. For a running creation task, follow its hint for the next poll. Present new questions immediately in the host's native question UI when available. Also accepts conversion (cvt_...) and translation (tlj_...) ids."
+  llm: "Get the current state of a Cheso task without waiting: status, final answer (marked when truncated), original result files (with temporary download URLs when available), questions when needs_input=true, failure reason and project URL. For a running creation task, follow its hint for the next poll. Present new questions immediately in the host's native question UI when available. Also accepts conversion (cvt_...) and translation (tlj_...) ids."
+parameters:
+  - name: task_id
+    type: string
+    required: true
+    label:
+      en_US: task_id
+      zh_Hans: task_id
+    human_description:
+      en_US: "task_id from create_task, convert_file or translate_file."
+      zh_Hans: "task_id from create_task, convert_file or translate_file."
+    llm_description: "task_id from create_task, convert_file or translate_file."
+    form: llm
+extra:
+  python:
+    source: tools/get_task.py

@@ -1,0 +1,90 @@
+identity:
+  name: create_task
+  author: cheso
+  label:
+    en_US: "Start a Cheso task"
+    zh_Hans: "Start a Cheso task"
+description:
+  human:
+    en_US: "Start a Cheso task or send a follow-up to a running task. Cheso produces finished work: slide decks (PPT/PPTX), research reports, web pages and HTML sites, posters, whiteboards, videos, images and image edits, document analysis, translations and spreadsheets. Copy the user's request or correction verbatim into prompt, including its original language. Do not expand it with background facts, an outline, slide count, audience, style or format. Only if the request refers to context Cheso cannot access (e.g. \"use the outline above\"), append the minimum referenced material from the conversation after the original request. Attach input files with file_ids from upload_file or list_files. Pass project_id (or full project URL) to continue in an existing project, or follow_up_task_id to send an instruction to an active task. Running a task may consume Cheso credits. Repeating a create request can start another task. Opens the live card and returns task_id immediately. While the task is running, call get_task every 20 seconds, even if its status is unchanged. Back off only on polling errors and honor rate limits."
+    zh_Hans: "Start a Cheso task or send a follow-up to a running task. Cheso produces finished work: slide decks (PPT/PPTX), research reports, web pages and HTML sites, posters, whiteboards, videos, images and image edits, document analysis, translations and spreadsheets. Copy the user's request or correction verbatim into prompt, including its original language. Do not expand it with background facts, an outline, slide count, audience, style or format. Only if the request refers to context Cheso cannot access (e.g. \"use the outline above\"), append the minimum referenced material from the conversation after the original request. Attach input files with file_ids from upload_file or list_files. Pass project_id (or full project URL) to continue in an existing project, or follow_up_task_id to send an instruction to an active task. Running a task may consume Cheso credits. Repeating a create request can start another task. Opens the live card and returns task_id immediately. While the task is running, call get_task every 20 seconds, even if its status is unchanged. Back off only on polling errors and honor rate limits."
+  llm: "Start a Cheso task or send a follow-up to a running task. Cheso produces finished work: slide decks (PPT/PPTX), research reports, web pages and HTML sites, posters, whiteboards, videos, images and image edits, document analysis, translations and spreadsheets. Copy the user's request or correction verbatim into prompt, including its original language. Do not expand it with background facts, an outline, slide count, audience, style or format. Only if the request refers to context Cheso cannot access (e.g. \"use the outline above\"), append the minimum referenced material from the conversation after the original request. Attach input files with file_ids from upload_file or list_files. Pass project_id (or full project URL) to continue in an existing project, or follow_up_task_id to send an instruction to an active task. Running a task may consume Cheso credits. Repeating a create request can start another task. Opens the live card and returns task_id immediately. While the task is running, call get_task every 20 seconds, even if its status is unchanged. Back off only on polling errors and honor rate limits."
+parameters:
+  - name: prompt
+    type: string
+    required: false
+    label:
+      en_US: prompt
+      zh_Hans: prompt
+    human_description:
+      en_US: "Copy the user's message verbatim, even a one-line PPT request. Do not rewrite or add details. Append only material the user refers to that Cheso cannot otherwise access. Required unless retrying a queued message_id."
+      zh_Hans: "Copy the user's message verbatim, even a one-line PPT request. Do not rewrite or add details. Append only material the user refers to that Cheso cannot otherwise access. Required unless retrying a queued message_id."
+    llm_description: "Copy the user's message verbatim, even a one-line PPT request. Do not rewrite or add details. Append only material the user refers to that Cheso cannot otherwise access. Required unless retrying a queued message_id."
+    form: llm
+  - name: file_ids
+    type: string
+    required: false
+    label:
+      en_US: file_ids
+      zh_Hans: file_ids
+    human_description:
+      en_US: "Input files for the task: file_id values from upload_file or list_files. (JSON array, e.g. [\"file_1\", \"file_2\"])"
+      zh_Hans: "Input files for the task: file_id values from upload_file or list_files. (JSON array, e.g. [\"file_1\", \"file_2\"])"
+    llm_description: "Input files for the task: file_id values from upload_file or list_files. (JSON array, e.g. [\"file_1\", \"file_2\"])"
+    form: llm
+  - name: project_id
+    type: string
+    required: false
+    label:
+      en_US: project_id
+      zh_Hans: project_id
+    human_description:
+      en_US: "Continue or revise work in an existing project: pass project_id or full Cheso project URL. Omit to start a new project."
+      zh_Hans: "Continue or revise work in an existing project: pass project_id or full Cheso project URL. Omit to start a new project."
+    llm_description: "Continue or revise work in an existing project: pass project_id or full Cheso project URL. Omit to start a new project."
+    form: llm
+  - name: follow_up_task_id
+    type: string
+    required: false
+    label:
+      en_US: follow_up_task_id
+      zh_Hans: follow_up_task_id
+    human_description:
+      en_US: "Optional plan_... task_id to send a follow-up instruction or correction into an active Cheso conversation."
+      zh_Hans: "Optional plan_... task_id to send a follow-up instruction or correction into an active Cheso conversation."
+    llm_description: "Optional plan_... task_id to send a follow-up instruction or correction into an active Cheso conversation."
+    form: llm
+  - name: message_id
+    type: string
+    required: false
+    label:
+      en_US: message_id
+      zh_Hans: message_id
+    human_description:
+      en_US: "Optional queued message_id from a prior follow-up create_task result to retry immediate send without creating a duplicate message."
+      zh_Hans: "Optional queued message_id from a prior follow-up create_task result to retry immediate send without creating a duplicate message."
+    llm_description: "Optional queued message_id from a prior follow-up create_task result to retry immediate send without creating a duplicate message."
+    form: llm
+  - name: agent_type
+    type: select
+    options:
+      - value: cheso
+        label:
+          en_US: cheso
+          zh_Hans: cheso
+      - value: image_edit
+        label:
+          en_US: image_edit
+          zh_Hans: image_edit
+    required: false
+    label:
+      en_US: agent_type
+      zh_Hans: agent_type
+    human_description:
+      en_US: "cheso (default): general agent for any deliverable. image_edit: edit or generate images from attached image files."
+      zh_Hans: "cheso (default): general agent for any deliverable. image_edit: edit or generate images from attached image files."
+    llm_description: "cheso (default): general agent for any deliverable. image_edit: edit or generate images from attached image files."
+    form: llm
+extra:
+  python:
+    source: tools/create_task.py
