@@ -23,29 +23,7 @@ credentials_for_provider:
       zh_Hans: 在 cheso.ai 账号中获取 API Key
     url: https://cheso.ai
 oauth_schema:
-  client_schema:
-    - name: client_id
-      type: text-input
-      required: true
-      label:
-        en_US: Client ID
-        zh_Hans: Client ID
-      placeholder:
-        en_US: OAuth client ID registered on cheso.ai
-        zh_Hans: 在 cheso.ai 注册的 OAuth Client ID
-      help:
-        en_US: Register an OAuth client for Dify on cheso.ai
-        zh_Hans: 在 cheso.ai 为 Dify 注册 OAuth 客户端
-      url: https://cheso.ai
-    - name: client_secret
-      type: secret-input
-      required: false
-      label:
-        en_US: Client Secret
-        zh_Hans: Client Secret
-      placeholder:
-        en_US: Leave empty for public clients (PKCE)
-        zh_Hans: 公共客户端（PKCE）可留空
+  client_schema: []
   credentials_schema:
     - name: access_token
       type: secret-input
@@ -57,6 +35,11 @@ oauth_schema:
       label:
         en_US: Refresh Token
         zh_Hans: Refresh Token
+    - name: client_id
+      type: secret-input
+      label:
+        en_US: Client ID
+        zh_Hans: Client ID
     - name: expires_at
       type: secret-input
       label:
