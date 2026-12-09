@@ -25,7 +25,7 @@ credentials_for_provider:
 oauth_schema:
   client_schema:
     - name: client_id
-      type: plain-input
+      type: text-input
       required: true
       label:
         en_US: Client ID
@@ -49,10 +49,19 @@ oauth_schema:
   credentials_schema:
     - name: access_token
       type: secret-input
+      label:
+        en_US: Access Token
+        zh_Hans: Access Token
     - name: refresh_token
       type: secret-input
+      label:
+        en_US: Refresh Token
+        zh_Hans: Refresh Token
     - name: expires_at
       type: secret-input
+      label:
+        en_US: Expires At
+        zh_Hans: 过期时间
 tools:
   - tools/cancel_task.yaml
   - tools/convert_file.yaml
