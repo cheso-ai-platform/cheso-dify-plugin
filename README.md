@@ -4,7 +4,7 @@ Turn your ideas, files, and research into **presentations, images, posters, and 
 
 用 Cheso 创意平台，把灵感、文件和研究资料变成 PPT、图片、海报和视频。连接 Cheso 账号后，即可在 Dify 中创作；打开 Cheso 项目可以继续编辑，并把文件分享给团队。
 
-The plugin is a thin, transparent bridge: every tool call is forwarded to the official Cheso MCP endpoint (`https://mcp.cheso.ai/mcp`) over HTTPS, using your own Cheso account (OAuth) or API key.
+The plugin is a thin, transparent bridge: every tool call is forwarded to the official Cheso MCP endpoint (`https://mcp.cheso.ai/mcp`) over HTTPS, using your own Cheso account via OAuth 2.1 (authorization code + PKCE, with on-the-fly dynamic client registration — no manual client setup).
 
 ## Features
 
@@ -21,9 +21,7 @@ The plugin is a thin, transparent bridge: every tool call is forwarded to the of
 ## Setup
 
 1. Install the plugin from the Dify Marketplace (or upload the `.difypkg` file).
-2. Open the plugin's authorization page and either:
-   - click **Authorize with OAuth** and sign in to Cheso, or
-   - paste your **Cheso API key**.
+2. Open the plugin's authorization page and click **Authorize with OAuth** — sign in to Cheso in the popup and you're done. The plugin registers an OAuth client automatically; there is nothing to configure by hand.
 3. Add the Cheso tools to your agent / workflow and start creating.
 
 ## Try these prompts
