@@ -53,6 +53,7 @@ dify plugin package ./cheso-dify-plugin
 ## Links
 
 - Website: https://cheso.ai
+- Source code: https://github.com/cheso-ai-platform/cheso-dify-plugin
 - Support: support@cheso.ai · https://cheso.fillout.com/t/czTVusabWNus
 - Privacy Policy: https://cheso.ai/policy/privacy
 - Terms of Service: https://cheso.ai/policy/terms
