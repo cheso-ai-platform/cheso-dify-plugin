@@ -2,8 +2,6 @@
 
 Turn your ideas, files, and research into **presentations, images, posters, and videos** with [Cheso](https://cheso.ai) — directly inside your Dify agents, chatflows and workflows.
 
-用 Cheso 创意平台，把灵感、文件和研究资料变成 PPT、图片、海报和视频。连接 Cheso 账号后，即可在 Dify 中创作；打开 Cheso 项目可以继续编辑，并把文件分享给团队。
-
 The plugin is a thin, transparent bridge: every tool call is forwarded to the official Cheso MCP endpoint (`https://mcp.cheso.ai/mcp`) over HTTPS, using your own Cheso account via OAuth 2.1 (authorization code + PKCE, with on-the-fly dynamic client registration — no manual client setup).
 
 ## Features
@@ -29,7 +27,7 @@ The plugin is a thin, transparent bridge: every tool call is forwarded to the of
 - Make a five-slide PPT explaining how a solar panel works.
 - Design a poster for a weekend community garden workshop.
 - Create a short video showing the phases of the moon.
-- 给周六上午十点的社区读书会做一张中文海报，标题用「一起读书」。
+- Draft a poster for a Saturday book club (Chinese and other languages are supported too).
 
 Generation tasks run asynchronously: after `create_task`, poll `get_task`
 (about every 20 seconds) until the task completes, then share the returned
