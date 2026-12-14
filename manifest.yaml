@@ -1,4 +1,4 @@
-version: 0.2.3
+version: 0.2.4
 type: plugin
 author: cheso
 name: cheso
@@ -6,8 +6,8 @@ label:
   en_US: Cheso
   zh_Hans: Cheso
 description:
-  en_US: Turn your ideas, files, and research into presentations, images, posters, and videos with Cheso.
-  zh_Hans: 用 Cheso 创意平台，把灵感、文件和研究资料变成 PPT、图片、海报和视频。
+  en_US: Turn your ideas, files, and research into presentations (PPT), images, posters, videos, and motion graphics with Cheso.
+  zh_Hans: 使用Cheso创意平台，让每一个灵感都能轻松化为PPT、图片、海报、视频与动效等创意作品
 icon: icon.png
 resource:
   memory: 268435456
